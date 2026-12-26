@@ -1,6 +1,6 @@
 """Entry point for fine-tuning DIREC on overlapping users."""
 import os
-os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
 from parse_args import parse_args
 from utils_remove_target_source_history import *
 from ddpm_conditional_remove_target import Diffusion
