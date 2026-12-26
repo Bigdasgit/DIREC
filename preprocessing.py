@@ -1,6 +1,7 @@
 """Convert Amazon reviews into rating matrices and review embeddings."""
 import os
 import json
+import argparse
 import gzip
 import numpy as np
 from scipy.sparse import csr_matrix, save_npz
@@ -10,6 +11,14 @@ import torch
 from fastprogress import progress_bar
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
+
+def parse_args():
+    """Parse the dataset scenario to preprocess."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset", type=str, default="book_to_movie",
+                        choices=["movie_to_music", "book_to_movie", "book_to_music"])
+    return parser.parse_args()
+
 
 def load_and_filter_reviews(file_path):
     """Load reviews, keeping only the needed fields, and collect reviewer IDs."""
@@ -166,7 +175,7 @@ def embed_target_non_common_reviews_ratings(model, target_non_common, common_ids
 
 def main():
     """Preprocess the selected scenario and save the results under ./dataset/."""
-    scenario = "book_to_movie"  # choose: "movie_to_music", "book_to_movie", "book_to_music"
+    scenario = parse_args().dataset
 
     scenario_map = {
         "movie_to_music": ("reviews_Movies_and_TV_5.json.gz", "reviews_CDs_and_Vinyl_5.json.gz"),
