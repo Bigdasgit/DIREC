@@ -71,7 +71,7 @@ dataset/
 
 This step converts **review text into review embeddings**.
 
-Open `preprocessing.py` and select a scenario:
+Choose a scenario with `--dataset`:
 
 - `movie_to_music`
 - `book_to_movie`
@@ -80,7 +80,7 @@ Open `preprocessing.py` and select a scenario:
 Run:
 
 ```bash
-python3 preprocessing.py
+python3 preprocessing.py --dataset=movie_to_music
 ```
 
 ---
@@ -89,7 +89,7 @@ python3 preprocessing.py
 
 This step splits **user indices** for training, validation, and testing.
 
-Open `split_user.py` and select the same scenario used in preprocessing:
+Use the same scenario as in preprocessing:
 
 - `movie_to_music`
 - `book_to_movie`
@@ -98,7 +98,7 @@ Open `split_user.py` and select the same scenario used in preprocessing:
 Run:
 
 ```bash
-python3 split_user.py
+python3 split_user.py --dataset=movie_to_music
 ```
 
 ---
