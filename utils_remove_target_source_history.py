@@ -158,11 +158,11 @@ def get_data(args):
     n_items = target_rating_mat.shape[1]
 
     with open(os.path.join(data_path, f"train_indices_{args.dataset}_{test_ratio}.pkl"), "rb") as f:
-        train_indices = pickle.load(f)
+        train_indices = set(pickle.load(f))
     with open(os.path.join(data_path, f"val_indices_{args.dataset}_{test_ratio}.pkl"), "rb") as f:
-        val_indices = pickle.load(f)
+        val_indices = set(pickle.load(f))
     with open(os.path.join(data_path, f"test_indices_{args.dataset}_{test_ratio}.pkl"), "rb") as f:
-        test_indices = pickle.load(f)
+        test_indices = set(pickle.load(f))
 
     train_pairs = []
     val_pairs = []
